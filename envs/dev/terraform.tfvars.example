@@ -1,0 +1,49 @@
+# Dev Environment Terraform Variables Example
+# Copy this file to terraform.tfvars and update the values
+
+# Environment Configuration
+environment = "dev"
+project_id  = "recrutr-dev"  # Update with your actual GCP project ID
+region      = "us-central1"
+
+# Network Configuration
+subnet_cidr               = "10.0.0.0/24"
+pods_cidr                 = "10.1.0.0/16"
+services_cidr             = "10.2.0.0/20"
+connector_cidr            = "10.8.0.0/28"
+connector_min_instances   = 2
+connector_max_instances   = 10
+egress_nat_enabled        = false
+
+# Load Balancer Configuration
+ssl_domains = [
+  "dev.recrutr.in",
+  "*.dev.recrutr.in"
+]
+
+# Service Configuration (update when you deploy Cloud Run services)
+# auth_service_name = "auth-service"
+# auth_service_url  = "https://auth-service-xxx-uc.a.run.app"
+
+# pipeline_service_name = "pipeline-service"
+# pipeline_service_url  = "https://pipeline-service-xxx-uc.a.run.app"
+
+# job_service_name = "job-service"
+# job_service_url  = "https://job-service-xxx-uc.a.run.app"
+
+# applications_service_name = "applications-service"
+# applications_service_url  = "https://applications-service-xxx-uc.a.run.app"
+
+# SQL Configuration
+sql_enabled               = true
+mysql_version             = "MYSQL_8_0"
+sql_instance_tier         = "db-f1-micro"
+sql_availability_type     = "ZONAL"
+sql_disk_type             = "PD_SSD"
+sql_disk_size             = 20
+sql_disk_autoresize_limit = 100
+sql_deletion_protection   = false
+database_name             = "recrutr"
+database_user             = "recrutr_user"
+innodb_buffer_pool_size   = "128"
+max_connections           = "100"
